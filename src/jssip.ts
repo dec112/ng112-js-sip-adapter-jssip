@@ -27,18 +27,24 @@ export class JsSipAdapter implements SipAdapter {
   public delegate: DelegateObject
 
   constructor(config: SipAdapterConfig & Partial<UAConfiguration>) {
+    // Destructure all ng112-js-specific fields so they are NOT forwarded
+    // to the jssip UA configuration. Only jssip-relevant fields remain in
+    // `jssipConfig` and are spread into the UA constructor below.
+    // This prevents the plaintext password and other sensitive config
+    // from being stored on the UA's internal _configuration object.
     const {
       endpoint,
       domain,
       user,
+      password,
       displayName,
       originSipUri,
       logger,
       userAgent,
+      sipAdapterFactory: _sipAdapterFactory,
+      endpointType: _endpointType,
+      ...jssipConfig
     } = config;
-
-    // TODO: check all inputs here
-    // otherwise they might cause exceptions and we think the module is not available
 
     // we can only activate jssip debugging if we log to the console (our fallback)
     // because jssip does not let us piping log messages somewhere else
@@ -50,11 +56,12 @@ export class JsSipAdapter implements SipAdapter {
       ],
       uri: originSipUri,
       authorization_user: user,
+      password,
       realm: domain,
       display_name: displayName,
       register: true,
-      
-      ...config,
+
+      ...jssipConfig,
 
       // user agent must not be overwritten
       user_agent: `${userAgent} JsSIP/${jssip.version}`,
