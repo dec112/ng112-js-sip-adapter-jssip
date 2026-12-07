@@ -95,15 +95,15 @@ export class JsSipAdapter implements SipAdapter {
             },
             request: {
               hasHeader: (name) => request.hasHeader(name),
-              getHeader: (name) => request.getHeader(name),
-              getHeaders: (name) => request.getHeaders(name),
+              getHeader: (name) => request.getHeader(name)?.toString(),
+              getHeaders: (name) => request.getHeaders(name).map(x => x.toString()),
               body: request.body,
               from: {
-                displayName: request.from.display_name,
+                displayName: request.from.display_name ?? '',
                 get uri() { return request.from.uri },
               },
               to: {
-                displayName: request.to.display_name,
+                displayName: request.to.display_name ?? '',
                 get uri() { return request.to.uri },
               },
               // this is fine :-)
