@@ -20,7 +20,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "jssip": "^3.13.8"
+    "jssip": "^3.14.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
